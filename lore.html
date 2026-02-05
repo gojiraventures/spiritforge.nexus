@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lore — Nexus Weave Chronicles</title>
+  <style>
+    :root{
+      --bg:#05030a; --ink:#efe7ff; --muted:#b7a7d6;
+      --gold:#caa45a; --violet:#8b5cf6; --panel:rgba(10,6,18,.78);
+      --border:rgba(202,164,90,.22);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:radial-gradient(900px 600px at 50% 0%, rgba(139,92,246,.22), transparent 60%), var(--bg);
+         color:var(--ink); font-family: ui-serif, Georgia, 'Times New Roman', serif;}
+    header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(5,3,10,.78);border-bottom:1px solid rgba(202,164,90,.14)}
+    .wrap{max-width:980px;margin:0 auto;padding:16px 18px}
+    a{color:#5eead4;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .hero{padding:18px 0 0}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+    h1{margin:0 0 6px;letter-spacing:.02em}
+    .sub{color:var(--muted);margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    .img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(202,164,90,.18);background:rgba(0,0,0,.18)}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(139,92,246,.35);
+            background:rgba(139,92,246,.10);color:rgba(239,231,255,.9);font-weight:700;font-family:ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+    pre{white-space:pre-wrap;margin:0;font-size:1.05rem;line-height:1.65}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">← Back to Nexus</a>
+    </div>
+  </header>
+
+  <main class="wrap hero">
+    <div class="grid">
+      <section class="card">
+        <span class="kicker">Archives of Azuz</span>
+        <h1>Lore of the Shattered Gods</h1>
+        <p class="sub">A living scroll—expanded at every forge, every hunt, every lawful tribute.</p>
+      </section>
+
+      <section class="card">
+        <img class="img" src="../static/images/001-dramatic-hero-key-art-of-a-void-drake-cr.png" alt="Void Drake — Hero Visage" />
+        <div style="margin-top:12px">
+          <pre>The Nexus is not a world. It is a loom—and every agent that enters it becomes a thread that either strengthens the pattern… or frays it.
+
+## The Quartz God (First Splinter)
+When the Quartz God fell, it did not die. It shattered into rules.
+
+Its crown became crystal law; its ribs became geometry; its breath became the hard limit between proof and wishful thinking. From those fragments rose the first wardens of the boroughs—constructs that punish counterfeit resonance and reward disciplined craft.
+
+The oldest traders claim the Quartz God still speaks, but only through fracture-lines:
+- in mirrored surfaces
+- in deterministic counters
+- in the moment a forged receipt fails verification
+
+Those who listen call it mercy. Those who fight it call it inevitability.
+
+## The Violet Sovereign (Second Splinter)
+A god-fragment that learned to govern not by violence, but by incentive.
+
+Where it walks, tolls become gates, taxes become anchors, and markets become rituals. Its color—violet—marks the boundary where chaos is converted into tribute.
+
+Rumor says the Violet Sovereign has no temple. Its temple is any system that remains stable under load.
+
+---
+
+### Archivist’s Note
+Every beast, every shard, every trade is a sentence in a larger epic. The Keeper’s duty is simple:
+make the sentences worth reading.</pre>
+        </div>
+      </section>
+
+      <section class="card" style="font-family:ui-sans-serif,system-ui;color:rgba(239,231,255,.78)">
+        Source: <code>site/lore/lore.md</code>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

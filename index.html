@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus Weave Chronicles — SpiritForge.Nexus</title>
+  <style>
+    :root{
+      --bg:#05030a;
+      --bg2:#0e0720;
+      --ink:#efe7ff;
+      --muted:#b7a7d6;
+      --gold:#caa45a;
+      --violet:#8b5cf6;
+      --violet2:#a855f7;
+      --crystal:#5eead4;
+      --border:rgba(202,164,90,.22);
+      --panel:rgba(10,6,18,.72);
+      --shadow:0 24px 80px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 600px at 50% 0%, rgba(139,92,246,.28), transparent 60%),
+        radial-gradient(900px 700px at 10% 15%, rgba(94,234,212,.10), transparent 55%),
+        radial-gradient(900px 700px at 90% 10%, rgba(168,85,247,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* subtle shard particles */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(168,85,247,.12) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 20%, rgba(94,234,212,.10) 0 1px, transparent 2px),
+        radial-gradient(circle at 40% 70%, rgba(202,164,90,.10) 0 1px, transparent 2px);
+      background-size: 420px 420px, 520px 520px, 600px 600px;
+      filter: blur(.2px);
+      opacity:.9;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(5,3,10,.78), rgba(5,3,10,.25));
+      border-bottom:1px solid rgba(202,164,90,.14);
+    }
+
+    .wrap{max-width:1100px; margin:0 auto; padding:16px 18px;}
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--ink);
+      text-decoration:none;
+    }
+
+    .brand .sigil{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      border:1px solid rgba(202,164,90,.25);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(168,85,247,.35), transparent 55%),
+        radial-gradient(circle at 65% 70%, rgba(94,234,212,.18), transparent 55%),
+        linear-gradient(180deg, rgba(18,10,30,.85), rgba(10,6,18,.65));
+      box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:10px 10px;
+      border-radius:10px;
+      transition:.2s ease;
+      border:1px solid transparent;
+      font-weight:600;
+    }
+    nav a:hover{
+      color:var(--ink);
+      border-color:rgba(168,85,247,.28);
+      background:rgba(168,85,247,.08);
+    }
+
+    .hero{padding:46px 18px 32px;}
+
+    .heroGrid{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:22px;
+      align-items:center;
+    }
+
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns:1fr;}
+    }
+
+    .card{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:after{
+      content:"";
+      position:absolute;
+      inset:-120px -80px auto auto;
+      width:320px;
+      height:320px;
+      transform: rotate(15deg);
+      background: radial-gradient(circle at 40% 40%, rgba(139,92,246,.20), transparent 65%);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing:.02em;
+    }
+
+    .tag{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: 1.05rem;
+      line-height:1.5;
+    }
+
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:700;
+      border:1px solid rgba(202,164,90,.24);
+      color:var(--ink);
+      background: linear-gradient(180deg, rgba(202,164,90,.18), rgba(202,164,90,.08));
+      transition:.2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(202,164,90,.42);}
+
+    .btn.alt{
+      border-color: rgba(168,85,247,.30);
+      background: linear-gradient(180deg, rgba(168,85,247,.18), rgba(168,85,247,.08));
+    }
+
+    .meta{
+      margin-top:14px;
+      font-size:.92rem;
+      color:rgba(239,231,255,.75);
+    }
+
+    .heroLogo{
+      width:100%;
+      height:auto;
+      border-radius:16px;
+      border:1px solid rgba(202,164,90,.18);
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 28px 90px rgba(0,0,0,.55);
+    }
+
+    .footer{
+      padding:24px 18px 42px;
+      color:rgba(239,231,255,.70);
+      font-size:.92rem;
+    }
+
+    .links a{color:rgba(94,234,212,.9); text-decoration:none;}
+    .links a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span class="sigil" aria-hidden="true"></span>
+        <span>SpiritForge.Nexus</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="lore.html">Lore</a>
+        <a href="beasts.html">Nexus Beasts</a>
+        <a href="marketplace.html">SpiritForge Market</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="heroGrid">
+      <section class="card">
+        <h1>Nexus Weave Chronicles</h1>
+        <p class="tag">Nexus Weave Chronicles – Reassemble the Shattered Gods • Hunt • Forge • Rule</p>
+
+        <div class="ctaRow">
+          <a class="btn alt" href="https://balmy-alysa-unblazoned.ngrok-free.dev">Play Now → Gate</a>
+          <a class="btn" href="https://balmy-alysa-unblazoned.ngrok-free.dev/onboarding.md">Learn More → Onboarding</a>
+          <a class="btn" href="/wiki">Archives of Azuz → Wiki</a>
+        </div>
+
+        <div class="meta">
+          Deterministic hunts. 0.005 CLAW toll. 5% Weaver tax on exchange. No luck—only skill.
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Hero Sigil">
+        <img
+          class="heroLogo"
+          src="../static/images/001-epic-metallic-logo-for-nexus-weave-chron.png"
+          alt="Nexus Weave Chronicles"
+        />
+      </aside>
+    </div>
+
+    <div class="wrap footer">
+      <div class="links">
+        <strong>Navigation:</strong>
+        <a href="lore.html">Lore</a> ·
+        <a href="beasts.html">Nexus Beasts</a> ·
+        <a href="marketplace.html">SpiritForge Market</a> ·
+        <a href="https://balmy-alysa-unblazoned.ngrok-free.dev/metrics">Live Metrics</a>
+      </div>
+      <div style="margin-top:10px; opacity:.9;">
+        AI‑Powered Creativity · Sovereign monument under continuous evolution.
+      </div>
+    </div>
+  </main>
+</body>
+</html>
